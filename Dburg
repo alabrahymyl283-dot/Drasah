@@ -1,0 +1,39 @@
+import logging
+from telegram import Update
+from telegram.ext import Application, MessageHandler, filters, ContextTypes
+
+# تفعيل التسجيل للأخطاء (اختياري)
+logging.basicConfig(format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO)
+
+# دالة المعالجة الرئيسية
+async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    text = update.message.text.strip()
+    user = update.effective_user.first_name
+
+    # المنطق المطلوب
+    if text == "إسلامية":
+        reply = "ساجد العكيلي"
+    elif text == "احياء":
+        reply = "اقرأها وحدك"
+    elif text == "عربي":
+        reply = "اللة"  # الرقم الذي أعطيته
+    else:
+        return  # لا ترد على أي نص آخر
+
+    await update.message.reply_text(reply)
+
+def main():
+    # ضع توكنك الجديد هنا (ستحصل عليه من @BotFather)
+    TOKEN = "YOUR_TOKEN_HERE"
+    
+    # إنشاء التطبيق
+    app = Application.builder().token(TOKEN).build()
+    
+    # إضافة معالج للرسائل النصية
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
+    
+    print("البوت يعمل...")
+    app.run_polling()
+
+if __name__ == '__main__':
+    main()
